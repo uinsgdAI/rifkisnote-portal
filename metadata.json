@@ -1,0 +1,6 @@
+{
+  "name": "Rifki's Notes",
+  "description": "Free international mathematics revision portal for Cambridge IGCSE, AS & A Level, and IB Diploma Programme.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
