@@ -10,7 +10,7 @@ import {
   type CurriculumItem,
 } from './curricula';
 
-test('CURRICULA contains IGCSE live and AS & A Level and IB coming-soon by default', () => {
+test('CURRICULA contains IGCSE and AS & A Level live and IB coming-soon', () => {
   assert.equal(CURRICULA.length, 3);
 
   const igcse = CURRICULA.find((c) => c.id === 'igcse');
@@ -25,7 +25,7 @@ test('CURRICULA contains IGCSE live and AS & A Level and IB coming-soon by defau
   assert.equal(igcse.url, 'https://igcse.rifkisnote.my.id');
   assert.deepEqual(igcse.codes, ['0580', '0606']);
 
-  assert.equal(alevel.status, 'coming-soon');
+  assert.equal(alevel.status, 'live');
   assert.equal(alevel.url, 'https://alevel.rifkisnote.my.id');
   assert.deepEqual(alevel.codes, ['9709', '9231']);
 
@@ -36,10 +36,14 @@ test('CURRICULA contains IGCSE live and AS & A Level and IB coming-soon by defau
 
 test('isCurriculumLive and getLiveCurricula accurately filter live portals', () => {
   const live = getLiveCurricula(CURRICULA);
-  assert.equal(live.length, 1);
-  assert.equal(live[0].id, 'igcse');
+  assert.equal(live.length, 2);
+  assert.deepEqual(
+    live.map((item) => item.id),
+    ['igcse', 'alevel']
+  );
   assert.equal(isCurriculumLive(CURRICULA[0]), true);
-  assert.equal(isCurriculumLive(CURRICULA[1]), false);
+  assert.equal(isCurriculumLive(CURRICULA[1]), true);
+  assert.equal(isCurriculumLive(CURRICULA[2]), false);
 });
 
 test('getCurriculumHref switches cleanly from anchor to subdomain URL when toggled live', () => {

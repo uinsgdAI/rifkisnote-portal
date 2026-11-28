@@ -42,7 +42,7 @@ export const CURRICULA: CurriculumItem[] = [
     url: 'https://alevel.rifkisnote.my.id',
     domainLabel: 'alevel.rifkisnote.my.id',
     actionLabel: 'Open AS & A Level Portal',
-    status: 'coming-soon',
+    status: 'live',
     plannedTopics: [
       'Pure Mathematics 1, 2 & 3',
       'Mechanics (Kinematics & Dynamics)',
